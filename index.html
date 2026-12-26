@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>hvhclub — юзернеймы</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17191d;--row:#22262c;--text:#f2f3f5;--dim:#858d98;--pink:#e3258f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px Onest,system-ui,sans-serif;padding:20px 16px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:auto}
+h1{font:800 40px Unbounded,system-ui,sans-serif;color:var(--pink);letter-spacing:-.03em}
+header p{color:var(--dim);margin:6px 0 20px}
+input{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--row);color:var(--text);font:inherit}
+nav{display:flex;gap:8px;margin:12px 0 8px}
+nav button{border:0;border-radius:20px;padding:7px 14px;background:none;color:var(--dim);font:600 14px Onest,sans-serif}
+nav button.on{background:var(--pink);color:#fff}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #2c3138}
+.name{font:500 17px Unbounded,system-ui,sans-serif;overflow-wrap:anywhere}
+.name i{font-style:normal;color:var(--pink)}
+.meta{color:var(--dim);font-size:14px;margin-top:4px}
+.buy{border:0;border-radius:10px;padding:10px 16px;background:var(--pink);color:#fff;font:600 14px Onest,sans-serif}
+.sold .name{text-decoration:line-through;color:var(--dim)}
+.sold .name i{color:var(--dim)}
+.sold .buy{background:var(--row);color:var(--dim)}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#empty{color:var(--dim);padding:32px 0;text-align:center}
+.contact{display:block;margin-top:24px;padding:14px;border:1px solid var(--pink);border-radius:12px;color:var(--text);text-align:center;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><h1>hvhclub</h1><p>Юзернеймы Telegram на продажу</p></header>
+<input id="q" type="search" placeholder="Найти юзернейм" aria-label="Найти юзернейм">
+<nav>
+<button data-f="all" class="on">Все</button>
+<button data-f="free">Свободные</button>
+<button data-f="short">Короткие</button>
+</nav>
+<div id="list"></div>
+<p id="empty" hidden>Ничего не нашлось. Попробуй другой запрос.</p>
+<a class="contact" id="contact" href="https://t.me/mephedronebenzclub">Написать продавцу @mephedronebenzclub</a>
+</main>
+<script>
+// ===== НАСТРОЙКИ =====
+const SELLER = "mephedronebenzclub"; // аккаунт для покупки, без @
+const ITEMS = [
+  // {n: ник, p: цена, sold: продан}
+  {n:"movnr",        p:"Цена по запросу"},
+  {n:"c33fw",        p:"Цена по запросу"},
+  {n:"bankovcom",    p:"Цена по запросу"},
+  {n:"dizfrag",      p:"Цена по запросу"},
+  {n:"thrillcush",   p:"Цена по запросу"},
+  {n:"hackmybank",   p:"Цена по запросу"},
+  {n:"momyihavemolly", p:"Цена по запросу"},
+  {n:"berlinerunterwelt", p:"Продан", sold:true}
+];
+// =====================
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); try { tg.setHeaderColor("#17191d"); tg.setBackgroundColor("#17191d"); } catch(e){} }
+
+document.getElementById("contact").onclick = e => { if (tg && tg.initData) { e.preventDefault(); tg.openTelegramLink(`https://t.me/${SELLER}`); } };
+let filter = "all";
+const q = document.getElementById("q"), list = document.getElementById("list");
+
+function buy(n){
+  const url = `https://t.me/${SELLER}?text=` + encodeURIComponent(`Привет! Хочу купить @${n}`);
+  if (tg && tg.initData) tg.openTelegramLink(url); else window.open(url, "_blank");
+}
+
+function render(){
+  const s = q.value.trim().replace("@","").toLowerCase();
+  const items = ITEMS.filter(i => i.n.includes(s)
+    && (filter !== "free" || !i.sold)
+    && (filter !== "short" || i.n.length <= 6));
+  list.innerHTML = "";
+  items.forEach(i => {
+    const row = document.createElement("div");
+    row.className = "item" + (i.sold ? " sold" : "");
+    row.innerHTML = `<div><div class="name"><i>@</i>${i.n}</div><div class="meta">${i.p}, символов: ${i.n.length}</div></div>`;
+    const b = document.createElement("button");
+    b.className = "buy";
+    b.textContent = i.sold ? "Продан" : "Купить";
+    b.disabled = !!i.sold;
+    b.onclick = () => buy(i.n);
+    row.appendChild(b);
+    list.appendChild(row);
+  });
+  document.getElementById("empty").hidden = items.length > 0;
+}
+
+q.oninput = render;
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>
