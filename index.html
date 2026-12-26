@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>hvhclub — юзернеймы</title>
+<title>@mephedronebenzclub — юзернеймы</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17191d;--row:#22262c;--text:#f2f3f5;--dim:#858d98;--pink:#e3258f}
+:root{--bg:#141519;--card:#1f2127;--line:#30333b;--text:#f5f3f6;--dim:#918d99;--pink:#ec2a93}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:16px Onest,system-ui,sans-serif;padding:20px 16px calc(32px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--text);font:16px Onest,system-ui,sans-serif;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
 main{max-width:480px;margin:auto}
-h1{font:800 40px Unbounded,system-ui,sans-serif;color:var(--pink);letter-spacing:-.03em}
-header p{color:var(--dim);margin:6px 0 20px}
-input{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--row);color:var(--text);font:inherit}
-nav{display:flex;gap:8px;margin:12px 0 8px}
-nav button{border:0;border-radius:20px;padding:7px 14px;background:none;color:var(--dim);font:600 14px Onest,sans-serif}
-nav button.on{background:var(--pink);color:#fff}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #2c3138}
+header{padding:14px 0 18px;text-align:center}
+h1{display:inline-block;max-width:100%;padding:12px 18px;border-radius:16px;background:var(--pink);color:#fff;font:800 clamp(15px,4.6vw,21px) Unbounded,system-ui,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+#rate{margin-top:10px;color:var(--dim);font-size:13px}
+.fx{display:block;margin-bottom:2px}
+input{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font:inherit}
+nav{display:flex;gap:4px;margin:12px 0;background:var(--card);padding:4px;border-radius:16px}
+nav button{flex:1;border:0;border-radius:12px;padding:9px;background:none;color:var(--dim);font:600 14px Onest,sans-serif}
+nav button.on{background:var(--text);color:var(--bg)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px;margin-bottom:8px;background:var(--card);border-radius:20px}
+.item>div{min-width:0}
 .name{font:500 17px Unbounded,system-ui,sans-serif;overflow-wrap:anywhere}
 .name i{font-style:normal;color:var(--pink)}
-.meta{color:var(--dim);font-size:14px;margin-top:4px}
-.buy{border:0;border-radius:10px;padding:10px 16px;background:var(--pink);color:#fff;font:600 14px Onest,sans-serif}
+.meta{color:var(--dim);font-size:13px;margin-top:6px}
+.meta b{display:block;color:var(--text);font-size:20px;margin-bottom:2px}
+.buy{flex:none;border:0;border-radius:14px;padding:12px 18px;background:var(--pink);color:#fff;font:600 14px Onest,sans-serif}
+.buy:active{transform:scale(.96)}
+.sold{background:none;border:1px dashed var(--line)}
 .sold .name{text-decoration:line-through;color:var(--dim)}
-.sold .name i{color:var(--dim)}
-.sold .buy{background:var(--row);color:var(--dim)}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sold .name i,.sold .meta b{color:var(--dim)}
+.sold .buy{background:var(--card);color:var(--dim)}
+.contact{display:block;margin-top:20px;padding:16px;border:1px solid var(--pink);border-radius:16px;color:var(--text);text-align:center;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #empty{color:var(--dim);padding:32px 0;text-align:center}
-.contact{display:block;margin-top:24px;padding:14px;border:1px solid var(--pink);border-radius:12px;color:var(--text);text-align:center;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main>
-<header><h1>hvhclub</h1><p>Юзернеймы Telegram на продажу</p></header>
+<header><h1>@mephedronebenzclub</h1><p id="rate" aria-live="polite">Загружаю курс…</p></header>
 <input id="q" type="search" placeholder="Найти юзернейм" aria-label="Найти юзернейм">
 <nav>
 <button data-f="all" class="on">Все</button>
@@ -48,20 +54,25 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 const SELLER = "mephedronebenzclub"; // аккаунт для покупки, без @
 const ITEMS = [
   // {n: ник, p: цена, sold: продан}
-  {n:"movnr",        p:"Цена по запросу"},
-  {n:"c33fw",        p:"Цена по запросу"},
-  {n:"bankovcom",    p:"Цена по запросу"},
-  {n:"dizfrag",      p:"Цена по запросу"},
-  {n:"thrillcush",   p:"Цена по запросу"},
-  {n:"hackmybank",   p:"Цена по запросу"},
-  {n:"momyihavemolly", p:"Цена по запросу"},
-  {n:"berlinerunterwelt", p:"Продан", sold:true}
+  {n:"movnr",        p:"200 GRAM"},
+  {n:"c33fw",        p:"179 GRAM"},
+  {n:"thrillcush",   p:"128 GRAM"},
+  {n:"momyihavemolly", p:"120 GRAM"},
+  {n:"hackmybank",   p:"70 GRAM"},
+  {n:"bankovcom",    p:"30 GRAM"},
+  {n:"dizfrag",      p:"25 GRAM"},
+  {n:"berlinerunterwelt", p:"Продан", sold:true},
 ];
 // =====================
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); try { tg.setHeaderColor("#17191d"); tg.setBackgroundColor("#17191d"); } catch(e){} }
+if (tg) { tg.ready(); try { tg.setHeaderColor("#141519"); tg.setBackgroundColor("#141519"); } catch(e){} }
 
 document.getElementById("contact").onclick = e => { if (tg && tg.initData) { e.preventDefault(); tg.openTelegramLink(`https://t.me/${SELLER}`); } };
+// значок: положи gram.png рядом с index.html, иначе будет 💎
+const GEM = '<img src="gram.png" alt="" width="14" height="14" style="vertical-align:-2px" onerror="this.replaceWith(\'💎\')">';
+// запасной курс на 26.12.2026, заменяется живым, когда он загрузится
+let rate = {usd:0.73, rub:60}, live = false;
+const money = (v, c) => v.toLocaleString("ru-RU", {style:"currency", currency:c, maximumFractionDigits: v < 10 ? 2 : 0});
 let filter = "all";
 const q = document.getElementById("q"), list = document.getElementById("list");
 
@@ -79,7 +90,7 @@ function render(){
   items.forEach(i => {
     const row = document.createElement("div");
     row.className = "item" + (i.sold ? " sold" : "");
-    row.innerHTML = `<div><div class="name"><i>@</i>${i.n}</div><div class="meta">${i.p}, символов: ${i.n.length}</div></div>`;
+    row.innerHTML = `<div><div class="name"><i>@</i>${i.n}</div><div class="meta"><b>${i.sold ? i.p : i.p.replace("GRAM", GEM + " GRAM")}</b>${fx(i)}${i.n.length} символов</div></div>`;
     const b = document.createElement("button");
     b.className = "buy";
     b.textContent = i.sold ? "Продан" : "Купить";
@@ -98,6 +109,34 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   render();
 });
 render();
+// средний курс по биржам (CoinGecko), обновляется раз в минуту
+function fx(i){
+  if (!rate || i.sold) return "";
+  const g = parseFloat(i.p);
+  return g ? `<span class="fx">≈ ${money(g * rate.usd, "USD")} / ${money(g * rate.rub, "RUB")}</span>` : "";
+}
+async function getJSON(url){ const r = await fetch(url); if (!r.ok) throw 0; return r.json(); }
+const SOURCES = [
+  async () => (await getJSON("https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd,rub"))["the-open-network"],
+  async () => { const p = Object.values((await getJSON("https://tonapi.io/v2/rates?tokens=ton&currencies=usd,rub")).rates)[0].prices; return {usd:p.USD, rub:p.RUB}; }
+];
+function showRate(note){
+  document.getElementById("rate").textContent = `1 GRAM ≈ ${money(rate.usd, "USD")} / ${money(rate.rub, "RUB")}${note}`;
+}
+async function loadRate(){
+  for (const get of SOURCES) {
+    try {
+      const d = await get();
+      if (!d || !d.usd || !d.rub) continue;
+      rate = d; live = true; showRate(""); render();
+      return;
+    } catch(e) {}
+  }
+  showRate(live ? " (последний загруженный)" : " (курс на 26.12)");
+}
+showRate(" (курс на 26.12)");
+loadRate();
+setInterval(loadRate, 60000);
 </script>
 </body>
 </html>
